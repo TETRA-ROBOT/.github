@@ -1,14 +1,18 @@
 <!--
   TETRA-ROBOT 조직 소개 페이지 (.github/profile/README.md)
-  사양 수치 출처: 모델별 사양서(2024-10-29), 회사 소개자료(2026-08)
+  사양 수치 출처: TETRA 시리즈 카탈로그(2026-11), 모델별 사양서(2024-10-29), 회사 소개자료(2026-08)
+  모델·현장 사진(img/models, img/field)은 카탈로그에서 뽑은 것: tetra-robot.github.io 의 scripts/build_catalog_images.py
   사양·연락처를 고치면 맨 아래 English 요약도 함께 고쳐 주세요.
 -->
 
 <div align="center">
 
-# TETRA-DSV
+<img src="./img/banner.svg" alt="TETRA-DSV 자율주행 이동로봇 플랫폼 — 적재 30 kg~1 t, 도킹 ±1 cm, 최고 2.0 m/s, 연속 12시간" width="100%">
 
 **현장에 맞춰 구성하는 ROS 기반 맞춤형 자율주행 이동로봇(AMR)**
+
+[![브라우저 데모 체험](https://img.shields.io/badge/%E2%96%B6%20%EB%B8%8C%EB%9D%BC%EC%9A%B0%EC%A0%80%20%EB%8D%B0%EB%AA%A8-%EC%A7%80%EA%B8%88%20%EC%B2%B4%ED%97%98-C00000?style=for-the-badge)](https://tetra-robot.github.io/)
+[![도입 문의](https://img.shields.io/badge/%EB%8F%84%EC%9E%85%C2%B7%EA%B2%AC%EC%A0%81-%EB%AC%B8%EC%9D%98%ED%95%98%EA%B8%B0-00A693?style=for-the-badge)](mailto:robotsales@hyulimatech.co.kr)
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS%202-Jazzy-22314E?logo=ros&logoColor=white)
 ![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)
@@ -18,7 +22,7 @@
 
 ![TETRA-DSV M 모델 소개 영상](./img/tetra_video.gif)
 
-[라인업](#라인업) · [개발 시작하기](#개발-시작하기) · [문서](#문서) · [문의](#문의) · [English](#english)
+[라인업](#라인업) · [브라우저 데모](#브라우저에서-바로-체험) · [현장](#현장에서) · [개발 시작하기](#개발-시작하기) · [문서](#문서) · [문의](#문의) · [English](#english)
 
 </div>
 
@@ -30,29 +34,74 @@
 
 | 항목 | 내용 |
 |:--|:--|
-| 라인업 | 교육용 EDU부터 소형 S, 범용 M, 중량물용 MH·H까지 · 적재 30 kg ~ 1 t |
+| 라인업 | 교육용 EDU부터 소형 S, 범용 M, 중량물용 MH·H까지 · 적재 30 kg ~ 1 t · 연속 4 ~ 12시간 |
 | 자율주행 | 2D SLAM 매핑·내비게이션, 실시간 경로 생성으로 장애물 회피 |
-| 구동·센서 | 2륜 차동 구동(PMSM AC 서보) · 2D LiDAR · RGB-D 카메라 · IMU · 범퍼·비상정지(EMG) |
+| 구동·센서 | 2륜 차동 구동(PMSM AC 서보) · 2D LiDAR · ToF LiDAR · RGB-D 카메라 · IMU · 범퍼·비상정지(EMG) |
+| 로봇 PC | Intel 12세대 i3 · 16 GB · M.2 SSD · Wi-Fi 6E · 국산화율 80% |
 | 충전 | 자동 충전 스테이션 (도킹 오차 ±1 cm) |
 | 소프트웨어 | ROS 2 Jazzy · Ubuntu 24.04 (권장)<br>ROS 1 Melodic · Ubuntu 18.04 (기존 시스템) |
-| 관제·연동 | PC·모바일 싱글관제 앱 · REST API · Socket.IO 실시간 이벤트 |
+| 관제·연동 | 웹 싱글관제(로봇 1대) · 멀티관제(여러 대: 배정·교통·자동 충전) · REST API · Socket.IO · VDA 5050 |
 | 수상 | 과학기술정보통신부 장관상 (WIS 2022 혁신상)<br>산업통상자원부 장관상 (기계항공산업발전 유공, 2022·2024) |
 
 <sub>모델·구성에 따라 사양이 다릅니다. EDU는 RGB-D 카메라·IMU·자동 충전이 옵션입니다.</sub>
 
 ## 라인업
 
-| 모델 | 특징 | 최대 적재 | 최고 속도 | ROS 2 Jazzy (권장) | ROS 1 Melodic |
-|:--|:--|--:|--:|:--|:--|
-| **EDU** | 교육·연구용 | 60 kg | 1.5 m/s | [TETRA_ROS2_EDU](https://github.com/TETRA-ROBOT/TETRA_ROS2_EDU) | — |
-| **S** | 소형·고속형 | 30 kg | 2.0 m/s | [TETRA_ROS2_S](https://github.com/TETRA-ROBOT/TETRA_ROS2_S) | [TETRA-DSV_S](https://github.com/TETRA-ROBOT/TETRA-DSV_S) |
-| **M** | 범용 기본형 | 100 kg | 1.5 m/s | [TETRA_ROS2_M](https://github.com/TETRA-ROBOT/TETRA_ROS2_M) | [TETRA-DSV_M](https://github.com/TETRA-ROBOT/TETRA-DSV_M) |
-| **MH** | 중량물 운반형 | 250 kg | 1.5 m/s | — | [TETRA-DSV_MH](https://github.com/TETRA-ROBOT/TETRA-DSV_MH) |
-| **H** | 대형 중량물 운반형 | 300 kg ~ 1 t | 1.2 m/s | — | [TETRA-DSV_H](https://github.com/TETRA-ROBOT/TETRA-DSV_H) |
+<table>
+<tr>
+<td align="center" width="20%"><img src="./img/models/model-edu.webp" alt="TETRA-EDU" height="110"><br><b>EDU</b><br><sub>교육·연구용</sub></td>
+<td align="center" width="20%"><img src="./img/models/model-s.webp" alt="TETRA-DSV-S" height="110"><br><b>S</b><br><sub>소형·고속형</sub></td>
+<td align="center" width="20%"><img src="./img/models/model-m.webp" alt="TETRA-DSV-M" height="110"><br><b>M</b><br><sub>범용 기본형</sub></td>
+<td align="center" width="20%"><img src="./img/models/model-mh.webp" alt="TETRA-DSV-MH" height="110"><br><b>MH</b><br><sub>중량물 운반형</sub></td>
+<td align="center" width="20%"><img src="./img/models/model-h.webp" alt="TETRA-DSV-H" height="110"><br><b>H</b><br><sub>대형 중량물 운반형</sub></td>
+</tr>
+</table>
 
-<sub>적재량은 평지 기준이며, H는 구동 모터 구성(200 W·400 W)에 따라 적재량과 속도가 달라집니다.<br>
-연속 운용 시간은 EDU 약 3.5시간, S 약 4시간, M 약 8시간입니다(PC 사양·주행 조건에 따라 다름).<br>
-표에 없는 모델(SM 등)이나 현장 맞춤 사양은 [문의](#문의)해 주세요.</sub>
+| 모델 | 크기 (mm) | 최대 적재 | 최고 속도 | 연속 운용 | ROS 2 Jazzy (권장) | ROS 1 Melodic |
+|:--|:--|--:|--:|--:|:--|:--|
+| **EDU** | 492 × 460 × 294 | 60 kg | 1.5 m/s | 약 4시간 | [TETRA_ROS2_EDU](https://github.com/TETRA-ROBOT/TETRA_ROS2_EDU) | — |
+| **S** | 485 × 430 × 380 | 30 kg | 2.0 m/s | 약 4시간 | [TETRA_ROS2_S](https://github.com/TETRA-ROBOT/TETRA_ROS2_S) | [TETRA-DSV_S](https://github.com/TETRA-ROBOT/TETRA-DSV_S) |
+| **M** | 641 × 490 × 337 | 100 kg | 1.5 m/s | 약 8시간 | [TETRA_ROS2_M](https://github.com/TETRA-ROBOT/TETRA_ROS2_M) | [TETRA-DSV_M](https://github.com/TETRA-ROBOT/TETRA-DSV_M) |
+| **MH** | 800 × 580 × 300 | 250 kg | 1.5 m/s | 약 10시간 | — | [TETRA-DSV_MH](https://github.com/TETRA-ROBOT/TETRA-DSV_MH) |
+| **H** | 868 × 868 × 274 | 500 kg · 1 t | 1.2 m/s | 약 12시간 | — | [TETRA-DSV_H](https://github.com/TETRA-ROBOT/TETRA-DSV_H) |
+
+<sub>2026년 11월 카탈로그 기준. 적재량은 평지 기준이며, H는 구동 구성에 따라 500 kg 또는 1 t입니다. 연속 운용 시간은 PC 사양·주행 조건에 따라 다릅니다.<br>
+자동 충전 도킹 오차는 ±1 cm(MH·H는 각도 ±1°까지)이며, EDU는 자동 충전이 옵션입니다.<br>
+표에 없는 모델(라인 도킹형 SM 등)이나 현장 맞춤 사양은 [문의](#문의)해 주세요.</sub>
+
+<details>
+<summary><b>3D로 돌려 보고 사양 비교하기</b> → <a href="https://tetra-robot.github.io/#lineup">tetra-robot.github.io</a></summary>
+
+소개 페이지에서 6개 모델(EDU·S·M·MH·H·SM)을 3D로 돌려 보고, 모델별 센서·배터리·충전 시간을 비교할 수 있습니다.
+
+</details>
+
+## 브라우저에서 바로 체험
+
+로봇도 서버도 없이, 실제 제품과 같은 관리 화면에서 가상 로봇을 움직여 볼 수 있습니다. 아무 아이디·비밀번호로 로그인하세요.
+
+| | 데모 | 해 볼 수 있는 것 |
+|:--|:--|:--|
+| 🚚🚚 | **[멀티관제 데모 열기 →](https://tetra-robot.github.io/fleet/)**<br><sub>로봇 여러 대 · TetraFleetManagement</sub> | 창고 지도 위 로봇 4대에 미션 보내기 · 가장 빨리 닿을 로봇 배정 · 교통 관리 · 자동 충전 · 비상정지 · 2D/3D 지도 · 시뮬레이터 |
+| 🚚 | **[싱글관제 데모 열기 →](https://tetra-robot.github.io/single/)**<br><sub>로봇 1대 · tetra_integration</sub> | 실시간 지도·배터리 · 장소·태스크·반복 작업 · 가상벽·속도 구역 · 수동 조종 · 진단 |
+
+<sub>데모 데이터는 브라우저 메모리에만 있고 새로고침하면 처음으로 돌아갑니다.</sub>
+
+## 현장에서
+
+<table>
+<tr>
+<td width="50%" rowspan="2"><img src="./img/field/cobot.webp" alt="TETRA 위에 협동로봇 팔과 팬틸트를 얹은 모바일 매니퓰레이터"><br><sub><b>AMR + 협동로봇 + 팬틸트</b> · 위에는 로봇팔·리프트·컨베이어를, 아래에서는 TETRA가 길을 찾습니다</sub></td>
+<td width="50%"><img src="./img/field/logistics.webp" alt="물건을 싣고 이동하는 TETRA 로봇들"><br><sub><b>물류 이송 자동화</b></sub></td>
+</tr>
+<tr>
+<td><img src="./img/field/factory.webp" alt="공장 바닥에서 상자를 싣고 이동하는 TETRA"><br><sub><b>제조 현장 운반</b></sub></td>
+</tr>
+<tr>
+<td><img src="./img/field/expo.webp" alt="사람이 많은 전시장 통로를 주행하는 TETRA"><br><sub><b>전시장 장시간 주행 검증</b> · 사람 많은 통로에서 연속 주행</sub></td>
+<td><img src="./img/field/edu.webp" alt="교육 실습장에 배치된 TETRA"><br><sub><b>교육·실습용 AMR</b></sub></td>
+</tr>
+</table>
 
 > [!TIP]
 > 새로 개발한다면 **ROS 2 Jazzy**(Ubuntu 24.04) 저장소를 쓰세요. ROS 1 Melodic(Ubuntu 18.04)은 2023년 5월에 공식 지원이 끝나 기존 시스템 유지보수용으로만 권장합니다. MH·H의 ROS 2 패키지는 문의해 주세요.
@@ -141,6 +190,7 @@ socket.on("robot:battery", (data) => console.log("배터리:", data.battery));
 |:--|:--|
 | 도입·견적 | [robotsales@hyulimatech.co.kr](mailto:robotsales@hyulimatech.co.kr) · 070-4107-9994 |
 | 기술 질문 | [GitHub Discussions](https://github.com/TETRA-ROBOT/.github/discussions) (버그 제보는 각 저장소 Issues) |
+| 제품 소개·데모 | [tetra-robot.github.io](https://tetra-robot.github.io/) |
 | 홈페이지 | [www.hyulimatech.co.kr](https://www.hyulimatech.co.kr) |
 | YouTube | [채널 바로가기](https://www.youtube.com/channel/UCZTXzgIu6t9ZUQBHAdPTGMg) |
 
@@ -159,7 +209,8 @@ socket.on("robot:battery", (data) => console.log("배터리:", data.battery));
 
 **TETRA-DSV** is a customizable, ROS-based autonomous mobile robot (AMR) platform developed by the Robotics Division of HYULIM A-TECH, Korea. It continues the TETRA-DS series that began in 2004.
 
-- Lineup from the TETRA-EDU education platform to the heavy-duty TETRA-DSV-H, with payloads from 30 kg to 1 t
+- Lineup from the TETRA-EDU education platform to the heavy-duty TETRA-DSV-H, with payloads from 30 kg to 1 t and 4 to 12 hours of run time
+- Try it in your browser, no robot needed: [live demos](https://tetra-robot.github.io/) of the single-robot and fleet management UIs
 - ROS 2 Jazzy (Ubuntu 24.04) recommended; ROS 1 Melodic (Ubuntu 18.04) for existing systems
 - 2D SLAM navigation, automatic charging station (±1 cm docking), REST and Socket.IO APIs (keep robots on an isolated network)
 - Find your model's repository in the [lineup table](#라인업) · Sales: [robotsales@hyulimatech.co.kr](mailto:robotsales@hyulimatech.co.kr)
