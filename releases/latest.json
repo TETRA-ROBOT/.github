@@ -37,19 +37,25 @@
     }
   },
   "android": {
-    "version": null,
-    "tag": null,
-    "released_at": null,
-    "min_robot_api_level": null,
-    "apk_url": null,
+    "version": "26.12.1",
+    "tag": "v26.12.1",
+    "released_at": "2026-12-22",
+    "min_robot_api_level": 1,
+    "apk_url": "https://github.com/TETRA-ROBOT/.github/releases/download/android-v26.12.1/tetra-26.12.1.apk",
     "notes": {
       "ko": {
-        "features": [],
+        "features": [
+          "웹 관제 알림을 휴대폰 알림으로 받기",
+          "USB-RS232 로 구동보드·전원보드 시험"
+        ],
         "fixes": [],
         "check_after_update": []
       },
       "en": {
-        "features": [],
+        "features": [
+          "Receive web control alerts as phone notifications",
+          "Test the drive and power boards over USB-RS232"
+        ],
         "fixes": [],
         "check_after_update": []
       }
