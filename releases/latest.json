@@ -37,24 +37,26 @@
     }
   },
   "android": {
-    "version": "26.12.1",
-    "tag": "v26.12.1",
+    "version": "26.12.2",
+    "tag": "v26.12.2",
     "released_at": "2026-12-22",
     "min_robot_api_level": 1,
-    "apk_url": "https://github.com/TETRA-ROBOT/.github/releases/download/android-v26.12.1/tetra-26.12.1.apk",
+    "apk_url": "https://github.com/TETRA-ROBOT/TetraAndroid/releases/download/v26.12.2/tetra-26.12.2.apk",
     "notes": {
       "ko": {
         "features": [
-          "웹 관제 알림을 휴대폰 알림으로 받기",
-          "USB-RS232 로 구동보드·전원보드 시험"
+          "USB 보드 시험에 왕복 반복 시험 추가 (전진 → 쉬기 → 후진 → 쉬기를 정한 횟수 또는 무한 반복)",
+          "앱의 GitHub 버튼으로 최신 앱 내려받기 페이지 열기",
+          "오픈소스 공개 (Apache License 2.0)"
         ],
         "fixes": [],
         "check_after_update": []
       },
       "en": {
         "features": [
-          "Receive web control alerts as phone notifications",
-          "Test the drive and power boards over USB-RS232"
+          "Back-and-forth repeat test in the USB board test (forward → rest → backward → rest, set cycles or endless)",
+          "GitHub button opens the latest app download page",
+          "Open-sourced under the Apache License 2.0"
         ],
         "fixes": [],
         "check_after_update": []
