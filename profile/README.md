@@ -281,7 +281,7 @@ HOVIS·HerkuleX 매뉴얼, 조립 설명서, DR-SIM·DR-Visual Logic·HerkuleX M
 |:--|:--|:--|
 | 네트워크 설정 매뉴얼 (원격 데스크톱 · 핫스팟) | 2026-11-05 | [보기](./docs/setup/TETRA_Network_Setup_Manual_261105.pdf) · [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/docs/setup/TETRA_Network_Setup_Manual_261105.pdf) |
 | TETRA-EDU ROS 2 Jazzy 세팅 매뉴얼 (Ubuntu 설치부터) | 2026-10-27 | [보기](./docs/setup/TETRA-EDU_ROS2_Setup_Manual_261027.pdf) · [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/docs/setup/TETRA-EDU_ROS2_Setup_Manual_261027.pdf) |
-| Android 앱 (웹 관제를 휴대폰에서 열기) v1.1.7 | 2026-11-02 | [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/app/tetra_v1.1.7.apk) |
+| Android 앱 (웹 관제를 휴대폰에서 열기) v26.12.1 | 2026-12-22 | [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/app/tetra-26.12.1.apk) |
 
 ### 연동·하드웨어
 
