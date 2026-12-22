@@ -32,7 +32,7 @@
 
 **TETRA-DSV**(TETRA-DS V, DS5)는 (주)휴림에이텍 로봇사업부가 만드는 **맞춤형 자율주행 이동로봇(AMR, Autonomous Mobile Robot) 플랫폼**입니다. 2004년 TETRA-DS부터 20여 년간 이어 온 자율주행 연구로 완성했으며, [ROS 2](https://docs.ros.org/en/jazzy/) 기반이라 현장 환경과 고객 요구에 맞춰 구성하고 다양한 애플리케이션으로 확장할 수 있습니다. 교육·연구용부터 1 t급 무인 운반까지, 물류창고·제조공장·연구실과 일반 실내 공간에서 쓰입니다.
 
-이 조직에서는 TETRA의 **ROS 2 패키지**(역할별 저장소), 연동 문서와 매뉴얼, 그리고 스마트 서보 **HerkuleX**·교육용 로봇 **HOVIS**의 오픈소스 앱을 공개합니다.
+이 조직에서는 TETRA의 **ROS 2 패키지**(역할별 저장소)와 **Android 관제 앱**, 연동 문서와 매뉴얼, 그리고 스마트 서보 **HerkuleX**·교육용 로봇 **HOVIS**의 오픈소스 앱을 공개합니다.
 
 ## 한눈에 보기
 
@@ -133,6 +133,12 @@ ROS 2 Jazzy ── tetra_config(브링업·SLAM·Nav2) · tetra_util(도킹·보
 | 🔌 [**tetra_util**](https://github.com/TETRA-ROBOT/tetra_util) | 자동 충전 도킹, 보정, 재위치 추정 등 부가 기능 | `tetra_docking` · `tetra_relocalization` · `tetra_odom_calibration` · `tetra_camera_calibration` · `tetra_line_follow` · `tetra_person_follow` |
 | 🧪 [**tetra_lab**](https://github.com/TETRA-ROBOT/tetra_lab) | Gazebo 시뮬레이션, GPIO 컨트롤러, 실험 기능 | `robot_gazebo_sim` · `tetra_gpio_controller` · `tetra_mmwave_radar` |
 
+### 공개 앱 (Apache-2.0)
+
+| 저장소 | 하는 일 | 받기 |
+|:--|:--|:--|
+| 📱 [**TetraAndroid**](https://github.com/TETRA-ROBOT/TetraAndroid) | 휴대폰·태블릿에서 웹 관제·멀티관제를 여는 앱. 로봇 IP 검색, 휴대폰 알림, 비상용 조이스틱 ([사용법](./docs/app/README.md#12-휴대폰에서-쓰기-android-앱)) | [Android APK](https://github.com/TETRA-ROBOT/TetraAndroid/releases/latest) |
+
 ### 로봇과 함께 제공
 
 아래 구성은 납품 로봇 PC에 설치되어 나갑니다. 소스 접근이 필요하면 [문의](#문의)해 주세요.
@@ -143,7 +149,6 @@ ROS 2 Jazzy ── tetra_config(브링업·SLAM·Nav2) · tetra_util(도킹·보
 | **tetra_dependency** | 외부 센서 드라이버(SICK · Kanavi · Livox · RealSense · CygLiDAR · AprilTag · iAHRS · HerkuleX · GPS)와 TETRA 메시지·서비스 정의(`interfaces`) |
 | **웹 관제** (TetraSingleManagement) | 로봇 1대 관제: 지도 작성, 장소·작업 예약, 경로 그래프, 진단, 업데이트 |
 | **멀티관제** (TetraFleetManagement) | 여러 대 관제: 미션 배정, 교통 관리, 자동 충전, 엘리베이터·문 연동, VDA 5050 로봇 |
-| **Android 앱** | 휴대폰·태블릿에서 웹 관제·멀티관제를 여는 앱, 비상용 조이스틱 |
 
 <details>
 <summary><b>예전 모델별 저장소 (레거시)</b></summary>
@@ -178,7 +183,7 @@ cd ~/tetra_integration
 ./scripts/setup_robot.sh --check         # 모델·LiDAR IP·DDS 설정 점검 (아무것도 바꾸지 않음)
 ```
 
-같은 네트워크의 PC·태블릿·휴대폰 브라우저에서 **`http://<로봇IP>`** 로 접속합니다. 첫 로그인은 `admin` + 공장 기본 비밀번호이고, 바로 새 비밀번호로 바꿔야 합니다. 원격 데스크톱·핫스팟 설정은 [네트워크 설정 매뉴얼](./docs/setup/TETRA_Network_Setup_Manual_261105.pdf)을 보세요.
+같은 네트워크의 PC·태블릿·휴대폰 브라우저에서 **`http://<로봇IP>`** 로 접속합니다. 첫 로그인은 `admin` + 공장 기본 비밀번호이고, 바로 새 비밀번호로 바꿔야 합니다. 화면 사용법은 [웹 관제 사용 설명서](./docs/app/README.md), 원격 데스크톱·핫스팟 설정은 [네트워크 설정 매뉴얼](./docs/setup/TETRA_Network_Setup_Manual_261105.pdf)을 보세요.
 
 ROS 2만 따로 띄워 점검할 때:
 
@@ -281,7 +286,8 @@ HOVIS·HerkuleX 매뉴얼, 조립 설명서, DR-SIM·DR-Visual Logic·HerkuleX M
 |:--|:--|:--|
 | 네트워크 설정 매뉴얼 (원격 데스크톱 · 핫스팟) | 2026-11-05 | [보기](./docs/setup/TETRA_Network_Setup_Manual_261105.pdf) · [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/docs/setup/TETRA_Network_Setup_Manual_261105.pdf) |
 | TETRA-EDU ROS 2 Jazzy 세팅 매뉴얼 (Ubuntu 설치부터) | 2026-10-27 | [보기](./docs/setup/TETRA-EDU_ROS2_Setup_Manual_261027.pdf) · [받기](https://raw.githubusercontent.com/TETRA-ROBOT/.github/main/profile/docs/setup/TETRA-EDU_ROS2_Setup_Manual_261027.pdf) |
-| Android 앱 (웹 관제를 휴대폰에서 열기) v26.12.2 | 2026-12-22 | [받기](https://github.com/TETRA-ROBOT/TetraAndroid/releases/download/v26.12.2/tetra-26.12.2.apk) |
+| **웹 관제 사용 설명서** (접속 · 지도 · 위치 · 작업 · Android 앱, 화면 그림 포함) | 2026-12-22 | [보기](./docs/app/README.md) |
+| Android 앱 (웹 관제를 휴대폰에서 열기) | 최신 릴리즈 | [받기](https://github.com/TETRA-ROBOT/TetraAndroid/releases/latest) · [소스](https://github.com/TETRA-ROBOT/TetraAndroid) |
 
 ### 연동·하드웨어
 
