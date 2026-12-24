@@ -37,27 +37,39 @@
     }
   },
   "android": {
-    "version": "26.12.3",
-    "tag": "v26.12.3",
-    "released_at": "2026-12-22",
+    "version": "26.12.4",
+    "tag": "v26.12.4",
+    "released_at": "2026-12-24",
     "min_robot_api_level": 1,
-    "apk_url": "https://github.com/TETRA-ROBOT/TetraAndroid/releases/download/v26.12.3/tetra-26.12.3.apk",
+    "apk_url": "https://github.com/TETRA-ROBOT/TetraAndroid/releases/download/v26.12.4/tetra-26.12.4.apk",
     "notes": {
       "ko": {
         "features": [
-          "설정에 자동 업데이트 추가 (켜 두면 앱을 열 때 GitHub 최신 릴리즈를 확인해 새 버전을 내려받아 설치)",
-          "설정의 \"지금 업데이트 확인\" 버튼"
+          "USB 케이블로 로봇 웹 관제 열기 (케이블을 꽂으면 앱이 뜨고 와이파이 없이 연결)",
+          "등록한 로봇에 블루투스로 웹 관제 열기",
+          "연결이 끊기면 화면을 덮어 알리고, 다른 로봇에 연결되면 화면을 처음부터 다시 열기"
         ],
-        "fixes": [],
-        "check_after_update": []
+        "fixes": [
+          "웹 관제에서 파일 올리기가 되지 않던 문제 (이미지가 아닌 파일도 선택 가능)",
+          "큰 파일을 메모리에 모으지 않고 저장"
+        ],
+        "check_after_update": [
+          "USB·블루투스 연결은 실제 기기에서 아직 확인하지 못했습니다. 처음 쓸 때 로봇 옆에서 화면의 버튼과 연결 끊김 안내가 제대로 동작하는지 확인하세요"
+        ]
       },
       "en": {
         "features": [
-          "Auto update in Settings (when on, the app checks the latest GitHub release on launch and installs a newer version)",
-          "\"Check for updates now\" button in Settings"
+          "Open the robot web console over a USB cable (plugging it in opens the app, no Wi-Fi needed)",
+          "Open the web console over Bluetooth on a registered robot",
+          "A lost connection covers the screen with a notice, and connecting to a different robot reopens the page from the start"
         ],
-        "fixes": [],
-        "check_after_update": []
+        "fixes": [
+          "Uploading files from the web console did not work (files other than images can now be chosen too)",
+          "Large files are saved without being held in memory"
+        ],
+        "check_after_update": [
+          "USB and Bluetooth connections have not been verified on real devices yet. On first use, stay next to the robot and check that the on-screen buttons and the disconnect notice work"
+        ]
       }
     }
   }
